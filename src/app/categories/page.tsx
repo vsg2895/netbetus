@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { resolveImageUrl } from '@/lib/images'
+import { evenColumns, SM_COLS, WIDE_COLS } from '@/lib/grid'
 import { getCategories } from '@/lib/api'
 import {
   buildBreadcrumbSchema,
@@ -61,25 +62,29 @@ export default async function CategoriesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(graph) }} />
-      <main className="px-5 pb-12 pt-6 sm:pb-16 sm:pt-10">
-      <div className="mx-auto max-w-[1240px]">
+      <main className="pb-12 pt-6 sm:pb-16 sm:pt-10">
+      <div className="mx-auto max-w-[1200px] px-4">
         <header className="mb-4 sm:mb-8">
-          <h1 className="font-display text-[26px] font-extrabold leading-[1.08] text-ink sm:text-[46px]">{COPY.categories.pageTitle}</h1>
+          <h1 className="cond font-display text-[clamp(34px,11vw,44px)] font-black leading-[0.92] text-ink [overflow-wrap:break-word] sm:text-[clamp(44px,6vw,76px)]">{COPY.categories.pageTitle}</h1>
           <p className="mt-1 max-w-[680px] text-[15px] text-ink-soft sm:mt-2 sm:text-[17px]">{COPY.categories.pageDescription}</p>
         </header>
         {categories.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-line bg-paper p-10 text-center text-muted">{COPY.categories.noResults}</p>
+          <p className="rounded-[14px] border border-dashed border-line-soft bg-paper p-10 text-center text-muted">{COPY.categories.noResults}</p>
         ) : (
-          <ul className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          // Columns sized to the number of categories so no row ends in a
+          // stray tile (lib/grid.ts): up to three on a tablet, five wide.
+          <ul className={`grid auto-rows-fr grid-cols-2 gap-3 sm:gap-4 ${SM_COLS[evenColumns(categories.length, 3)]} ${WIDE_COLS[evenColumns(categories.length, 5)]}`}>
             {categories.map((c) => (
               <li key={c.id}>
-                <Link href={`/categories/${c.slug}`} className="flex h-full items-center justify-center rounded-2xl border border-line bg-paper p-4 sm:p-6 text-center font-semibold text-ink shadow-sm hover:border-brand hover:text-brand transition-colors">
-                  {/* Icon beside the name, as on the chips and in the Casinos menu. */}
-                  <span className="inline-flex items-center justify-center gap-2">
+                <Link href={`/categories/${c.slug}`} className="flex h-full min-h-16 items-center justify-center rounded-[14px] border-[1.5px] border-line bg-paper p-4 text-center font-semibold text-ink transition-colors hover:border-navy hover:text-brand-dark sm:p-6">
+                  {/* Icon beside the name, as on the chips and in the Casinos menu —
+                      above it on a phone, where two-up tiles are too narrow
+                      for both on one line. */}
+                  <span className="inline-flex flex-col items-center justify-center gap-2 sm:flex-row">
                     {c.logo_path && (
                       <img src={resolveImageUrl(c.logo_path)!} alt="" width={20} height={20} className="h-5 w-5 shrink-0" />
                     )}
-                    {c.name}
+                    <span className="[overflow-wrap:anywhere]">{c.name}</span>
                   </span>
                 </Link>
               </li>

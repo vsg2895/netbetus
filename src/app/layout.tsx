@@ -20,10 +20,12 @@ import { LEGAL_PAGES } from '@/constants/legalPages'
 import type { SocialLink } from '@shared/types/socialLink'
 import './globals.css'
 
-// The mockup's two faces: Public Sans for text (and the spaced-capital
-// eyebrows), Archivo at 700–800 for every heading and the wordmark.
+// The faces of sites/netbetus-redesign.html: Public Sans for text, Archivo for
+// every heading and figure. Archivo is loaded VARIABLE with its width axis —
+// the scoreboard's narrow capitals are `font-stretch` on it (see `.cond` in
+// globals.css), not a second family.
 const publicSans = Public_Sans({ variable: '--font-public-sans', subsets: ['latin'], weight: ['400', '500', '600', '700'] })
-const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], weight: ['600', '700', '800', '900'] })
+const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], axes: ['wdth'] })
 
 /**
  * Subscribe capture: every entry point on this site — the newsletter form and,
@@ -128,7 +130,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#1B2230',
+  themeColor: '#ffffff',
 }
 
 const NAV_LINKS = [
@@ -137,22 +139,39 @@ const NAV_LINKS = [
   { href: '/categories', label: COPY.nav.categories },
 ]
 
+/** A header link — the mockup's `nav.main a`: the soft grey on hover. */
+const NAV_LINK = 'flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-surface'
+
+const FOOTER_LINK = 'inline-block -mx-1 px-1 py-1.5 -my-1.5 text-sm text-night-ink transition-colors hover:text-white'
+
+const FOOTER_HEAD = 'cond-80 text-[13px] font-extrabold tracking-[0.12em] text-white'
+
+// The 11 legal pages split into the footer's three columns, as in the mockup.
+// Every page in LEGAL_PAGES lands in exactly one of them.
+const FOOTER_EXPLORE = ['about', 'contact']
+const FOOTER_LEGAL = ['privacy-policy', 'terms', 'cookie-policy', 'disclaimer']
+const FOOTER_POLICIES = ['responsible-gambling', 'affiliate-disclosure', 'editorial-policy', 'aml-policy', 'kyc-policy']
+
+function footerPages(slugs: string[]) {
+  return LEGAL_PAGES.filter(({ slug }) => slugs.includes(slug))
+}
+
 /** The header dropdown panel, in this site's own palette. */
 const NAV_PANEL = {
   panelClassName: 'bg-paper ring-1 ring-line',
-  itemClassName: 'text-ink-soft hover:bg-brand/10 hover:text-brand',
-  allItemClassName: 'text-ink hover:bg-brand/10 hover:text-brand',
+  itemClassName: 'text-ink-soft hover:bg-brand-tint hover:text-brand-dark',
+  allItemClassName: 'text-ink hover:bg-brand-tint hover:text-brand-dark',
   arrowClassName: 'text-brand',
 }
 
 /** The phone menu (below `md`), in this site's own palette. */
 const NAV_MOBILE = {
-  triggerClassName: 'text-ink hover:bg-brand/10 hover:text-brand',
+  triggerClassName: 'text-ink hover:bg-surface hover:text-brand-dark',
   panelClassName: 'bg-paper border-line',
-  rowClassName: 'text-ink hover:bg-brand/10 hover:text-brand',
-  rowExpandedClassName: 'bg-brand/10 text-brand',
-  allClassName: 'text-ink hover:bg-brand/10 hover:text-brand',
-  childClassName: 'text-ink-soft hover:bg-brand/10 hover:text-brand',
+  rowClassName: 'text-ink hover:bg-brand-tint hover:text-brand-dark',
+  rowExpandedClassName: 'bg-brand-tint text-brand-dark',
+  allClassName: 'text-ink hover:bg-brand-tint hover:text-brand-dark',
+  childClassName: 'text-ink-soft hover:bg-brand-tint hover:text-brand-dark',
   guideClassName: 'border-line',
 }
 
@@ -219,33 +238,25 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             __html: jsonLdScript(siteGraph),
           }}
         />
-        {/* Header — 72px tall, translucent over the navy ground.
-
-            The nav is a horizontally scrollable row rather than the mockup's
-            burger. Three links fit on a phone, and a burger would put the
-            site's whole navigation behind a tap to save space it does not need
-            to save; the row keeps every destination visible and needs no
-            client-side JavaScript to open. */}
-        <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur-xl">
-          <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-4 px-5">
+        {/* Header — the mockup's `header.top`: translucent white over the
+            page, blurred, closed by the red / white / navy stripe. */}
+        <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-xl">
+          <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3">
             <Logo />
-            <nav aria-label="Main navigation" className="hidden md:block no-scrollbar -mr-5 min-w-0 overflow-x-auto pr-5">
-              <ul className="flex items-center gap-1 sm:gap-2" role="list">
+            <nav aria-label="Main navigation" className="hidden md:block">
+              <ul className="flex items-center gap-0.5" role="list">
                 {navLinks.map(({ href, label }) =>
                   href === '/casinos' && categoryMenuItems.length > 0 ? (
-                    <NavDropdown key={href} label={label} href={href} allLabel={COPY.nav.allCasinos} itemBasePath="/categories" items={categoryMenuItems} triggerClassName="flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[16px] font-bold text-ink transition-colors hover:bg-brand/10 hover:text-brand sm:px-4" {...NAV_PANEL} />
+                    <NavDropdown key={href} label={label} href={href} allLabel={COPY.nav.allCasinos} itemBasePath="/categories" items={categoryMenuItems} triggerClassName={NAV_LINK} {...NAV_PANEL} />
                   ) : href === '/special-offers' && bonusMenuItems.length > 0 ? (
-                    <NavDropdown key={href} label={label} href={href} allLabel={COPY.nav.allOffers} itemBasePath="/bonuses" items={bonusMenuItems} triggerClassName="flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[16px] font-bold text-ink transition-colors hover:bg-brand/10 hover:text-brand sm:px-4" {...NAV_PANEL} />
+                    <NavDropdown key={href} label={label} href={href} allLabel={COPY.nav.allOffers} itemBasePath="/bonuses" items={bonusMenuItems} triggerClassName={NAV_LINK} {...NAV_PANEL} />
                   ) : (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[16px] font-bold text-ink transition-colors hover:bg-brand/10 hover:text-brand sm:px-4"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ),
+                    <li key={href}>
+                      <Link href={href} className={NAV_LINK}>
+                        {label}
+                      </Link>
+                    </li>
+                  ),
                 )}
               </ul>
             </nav>
@@ -259,16 +270,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               theme={NAV_MOBILE}
             />
           </div>
+          <div aria-hidden className="stripe" />
         </header>
 
-        {/* Newsletter strip — rendered while SUBSCRIBE_ENABLED is true.
-
-            On the panel slate (#232c3d) rather than the page navy, which is
-            what separates it from the hero immediately below without needing a
-            second rule. */}
+        {/* Newsletter strip — rendered while SUBSCRIBE_ENABLED is true. */}
         {SUBSCRIBE_ENABLED && (
-          <section className="border-b border-night-line bg-night-band" aria-label="Newsletter">
-            <div className="mx-auto max-w-[1280px] px-5 py-3.5 sm:py-[22px]">
+          <section className="border-b border-line bg-paper" aria-label="Newsletter">
+            <div className="mx-auto max-w-[1200px] px-4 py-3.5">
               <NewsletterForm />
             </div>
           </section>
@@ -276,121 +284,85 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
         <div className="flex-1">{children}</div>
 
-        {/* Footer — partnerplaypro's structure: two columns, then the full
-            legal row, then the legal bar.
-
-            The GROUND and the token ramp stay this brand's own. Each of the
-            three HTML briefs names its own `--footer`, and the two-column
-            arrangement does not depend on the colour, so copying the layout
-            costs the brands nothing.
-
-            What this replaces: a four-track grid that split the eleven legal
-            pages across two headed columns. On a phone those columns stacked
-            into eleven rows under two headings, which made the footer taller
-            than most of the content above it and pushed the Explore links out
-            of reach. One wrapping row says the same thing in three. */}
-        <footer className="mt-auto border-t border-night-line bg-night text-night-ink">
-          <div className="mx-auto max-w-[1280px] px-5 py-12">
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
+        {/* Footer — the mockup's `footer.ft`: a navy band opened by the
+            stripe, then the brand and its line, Explore / Legal / Policies,
+            the 18+ panel and the legal bar. */}
+        <footer className="mt-14 bg-navy text-night-ink">
+          <div aria-hidden className="stripe" />
+          <div className="mx-auto max-w-[1200px] px-4 pb-6 pt-12">
+            <div className="grid grid-cols-1 gap-8 min-[61.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] min-[61.25rem]:gap-12">
               <div>
-                {/* The Logo component itself, in its dark-ground variant, so
-                    the mark and wordmark here can never drift from the
-                    header's. */}
+                {/* The Logo component itself, so the mark and wordmark here can
+                    never drift from the header's. */}
                 <Logo onDark />
-                <p className="mt-3 text-sm leading-relaxed text-night-muted">
-                  {COPY.footer.tagline}
-                </p>
+                <p className="mt-3.5 max-w-[380px] text-sm">{COPY.footer.tagline}</p>
                 {socialLinks.length > 0 && (
                   <div className="mt-5">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-night-accent">
-                      Follow us
-                    </p>
+                    <p className={`${FOOTER_HEAD} mb-2.5`}>Follow us</p>
                     <SocialIcons links={socialLinks} onDark />
                   </div>
                 )}
               </div>
 
-              {/* On the right edge but LEFT-aligned, as on winpalack: right-aligning
-                  started every label at a different x, so the column read as
-                  ragged. `justify-self-end` sizes the column to its labels and
-                  pushes it to the right of its grid track. */}
-              <div className="sm:justify-self-end">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-night-accent">
-                  Explore
-                </p>
-                <ul className="flex flex-col gap-2">
-                  {navLinks.map(({ href, label }) =>
-                    href === '/casinos' && categoryMenuItems.length > 0 ? (
-                      <FooterNavGroup key={href} label={label} href={href} allLabel={COPY.nav.allCasinos} itemBasePath="/categories" items={categoryMenuItems} linkClassName="inline-block -mx-1 -my-3 px-1 py-3 text-sm text-night-ink transition-colors hover:text-ink" guideClassName="border-night-line" />
-                    ) : href === '/special-offers' && bonusMenuItems.length > 0 ? (
-                      <FooterNavGroup key={href} label={label} href={href} allLabel={COPY.nav.allOffers} itemBasePath="/bonuses" items={bonusMenuItems} linkClassName="inline-block -mx-1 -my-3 px-1 py-3 text-sm text-night-ink transition-colors hover:text-ink" guideClassName="border-night-line" />
-                    ) : (
-                    <li key={href}>
-                      <Link
-                        href={href}
-                        className="inline-block -mx-1 -my-3 px-1 py-3 text-sm text-night-ink transition-colors hover:text-ink"
-                      >
-                        {label}
-                      </Link>
+              <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
+                <div>
+                  <p className={FOOTER_HEAD}>Explore</p>
+                  <ul className="mt-3 flex flex-col gap-2.5">
+                    {navLinks.map(({ href, label }) =>
+                      href === '/casinos' && categoryMenuItems.length > 0 ? (
+                        <FooterNavGroup key={href} label={label} href={href} allLabel={COPY.nav.allCasinos} itemBasePath="/categories" items={categoryMenuItems} linkClassName={FOOTER_LINK} guideClassName="border-night-line" />
+                      ) : href === '/special-offers' && bonusMenuItems.length > 0 ? (
+                        <FooterNavGroup key={href} label={label} href={href} allLabel={COPY.nav.allOffers} itemBasePath="/bonuses" items={bonusMenuItems} linkClassName={FOOTER_LINK} guideClassName="border-night-line" />
+                      ) : (
+                        <li key={href}>
+                          <Link href={href} className={FOOTER_LINK}>{label}</Link>
+                        </li>
+                      ),
+                    )}
+                    {footerPages(FOOTER_EXPLORE).map(({ slug, label }) => (
+                      <li key={slug}><Link href={`/${slug}`} className={FOOTER_LINK}>{label}</Link></li>
+                    ))}
+                  </ul>
+                </div>
+                <nav aria-label="Legal">
+                  <p className={FOOTER_HEAD}>Legal</p>
+                  <ul className="mt-3 flex flex-col gap-2.5">
+                    {footerPages(FOOTER_LEGAL).map(({ slug, label }) => (
+                      <li key={slug}><Link href={`/${slug}`} className={FOOTER_LINK}>{label}</Link></li>
+                    ))}
+                    <li>
+                      <CookieSettingsButton className={FOOTER_LINK} />
                     </li>
-                  ),
-                  )}
-                </ul>
+                  </ul>
+                </nav>
+                <nav aria-label="Policies">
+                  <p className={FOOTER_HEAD}>Policies</p>
+                  <ul className="mt-3 flex flex-col gap-2.5">
+                    {footerPages(FOOTER_POLICIES).map(({ slug, label }) => (
+                      <li key={slug}><Link href={`/${slug}`} className={FOOTER_LINK}>{label}</Link></li>
+                    ))}
+                  </ul>
+                </nav>
               </div>
             </div>
 
-            {/* All eleven legal pages in ONE wrapping row. The 44px tap target
-                comes from the padding; the negative margins cancel it so the
-                rows still sit tight together. */}
-            {/* Two even columns on a phone, so every link starts on one of two
-                shared edges; wrapped as a paragraph, no two rows lined up. */}
-            <nav aria-label="Legal" className="mt-10 border-t border-night-line pt-6">
-              <ul className="grid grid-cols-2 gap-x-5 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2">
-                {LEGAL_PAGES.map(({ slug, label }) => (
-                  <li key={slug}>
-                    <Link
-                      href={`/${slug}`}
-                      className="inline-block -mx-1 -my-3 px-1 py-3 text-xs text-night-faint transition-colors hover:text-ink"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <CookieSettingsButton onDark />
-                </li>
-              </ul>
-            </nav>
-
-            <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-night-line pt-6 sm:flex-row">
-              <div className="text-center sm:text-left">
-                <p className="text-xs text-night-faint">
-                  © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
-                </p>
-                {/* Rendered only when an address exists: a freshly cloned site
-                    ships with this blank, and an empty <address> is worse than
-                    none. `not-italic` is load-bearing — Preflight does not
-                    reset the tag's italic default. */}
-                {postalAddress !== '' && (
-                  <address className="mt-1 text-xs not-italic text-night-faint">{postalAddress}</address>
-                )}
-              </div>
-              {/* The circled 18+ reads as a mark rather than as another line of
-                  grey type, with "Gamble responsibly" beside it — the same pair
-                  partnerplaypro's footer carries. The BeGambleAware link that
-                  used to follow was removed on the owner's instruction; the
-                  wording stayed. Not `aria-hidden`: the sentence beside it
-                  never says the age, so a screen reader needs the "18+" too. */}
-              <p className="flex items-center gap-3 text-xs text-night-faint">
-                <span
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-night-accent text-[13px] font-extrabold text-night-accent"
-                >
-                  18+
-                </span>
-                Gamble responsibly
+            {/* The 18+ panel. Not `aria-hidden`: the sentence beside it never
+                says the age, so a screen reader needs the "18+" too. */}
+            <div className="mt-9 flex flex-wrap items-center gap-4 rounded-xl border border-night-line bg-navy-2 px-5 py-4">
+              <span className="cond-75 shrink-0 rounded-lg bg-brand px-2.5 py-1 font-display text-xl font-black text-white">18+</span>
+              <p className="min-w-0 flex-[1_1_300px] text-sm">
+                <b className="text-white">Gamble responsibly.</b> {COPY.footer.disclaimer}
               </p>
             </div>
-            <p className="mt-4 text-xs text-night-faint">{COPY.footer.disclaimer}</p>
+
+            <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-night-line pt-[18px] text-[13px] text-night-muted">
+              <p>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
+              {/* Rendered only when an address exists: a freshly cloned site
+                  ships with this blank, and an empty <address> is worse than
+                  none. `not-italic` is load-bearing — Preflight does not reset
+                  the tag's italic default. */}
+              {postalAddress !== '' && <address className="not-italic">{postalAddress}</address>}
+            </div>
           </div>
         </footer>
 

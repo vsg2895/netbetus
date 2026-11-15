@@ -1,84 +1,79 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* netbetus — slate-navy ground, raised slate panels, one signal-red accent.
-   Palette and type lifted from sites/netbetus.html.
-   Fonts: Public Sans (body, eyebrows, the logo tagline) + Archivo (display).
+/* NetBetUS — "the scoreboard", from sites/netbetus-redesign.html: a cool
+   white page, navy scoreboard panels and a single signal red; condensed
+   uppercase display type (Archivo on its width axis), scorecard casino tiles
+   and box-score bonus lists.
+   Fonts: Public Sans (body) + Archivo, variable width (display).
 
    TOKEN NAMES are identical to the sibling sites (cream/paper/ink/brand/…) so
-   every shared component works here unchanged — only the values differ. The
-   structure is fsozbet's (itself BetPulseHQ's dark re-theme), so a dark band
-   uses `night`, never `bg-ink`: here `ink` is the light text colour. */
+   every shared component works here unchanged — only the values differ.
+   THIS SITE IS LIGHT: `cream` is the page, `paper` the white card on it,
+   `surface` the soft grey tile. The scoreboard panels, the bonus-type band and
+   the footer use the `navy` / `night-*` ramp. */
 :root {
-  --background: #1b2230;
-  --foreground: #f2f4f8;
+  --background: #f5f7fb;
+  --foreground: #141a26;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* `cream` is the page, `paper` a raised panel, `surface` a tile or chip
-     inside a panel. On a dark ground the ladder runs LIGHTER as it rises. */
-  --color-cream: #1b2230;
-  --color-paper: #232c3d;
-  --color-surface: #2b3549;
+  /* The mockup's --bg / --card / --soft. */
+  --color-cream: #f5f7fb;
+  --color-paper: #ffffff;
+  --color-surface: #ebeff6;
 
-  --color-ink: #f2f4f8;
-  --color-ink-soft: #c3cad8;
-  --color-muted: #97a1b5;
-  --color-faint: #8a94a8;
+  --color-ink: #141a26;
+  --color-ink-soft: #4a5468;
+  --color-muted: #6b7487;
+  --color-faint: #6b7487;
 
-  /* Signal red with WHITE on it, as in the mockup. */
-  --color-brand: #e23b4a;
-  /* The hover step and the text on the red tint below: the mockup's lighter
-     `--primary-dk`, which is what keeps red text readable on the dark tint. */
-  --color-brand-dark: #f05a67;
-  /* Used as a FOREGROUND by shared components (`text-brand-soft`): the
-     mockup's bonus pink. */
+  /* Signal red with WHITE on it. `brand-dark` is the hover and the small red
+     text on the pale tint (the amounts), where #D7323F would sit under 4.5:1. */
+  --color-brand: #d7323f;
+  --color-brand-dark: #b02532;
   --color-brand-soft: #ff8a94;
-  /* The bonus bar's ground: red at 16% on the page navy, solid so it does not
-     shift over the panels. Background only. */
-  --color-brand-tint: #3b2634;
+  --color-brand-tint: #fce9eb;
   --color-brand-ink: #ffffff;
 
-  /* The secondary action colour — the active filter pill, the icon tiles,
-     the focus ring. The mockup spends red on these too. */
-  --color-accent: #e23b4a;
-  --color-accent-dark: #f05a67;
+  /* Navy is the accent: the selected chip, the scoreboard bars. */
+  --color-accent: #1b2230;
+  --color-accent-dark: #252e40;
   --color-accent-ink: #ffffff;
 
-  --color-line: #36425a;
-  --color-line-soft: #44516b;
+  --color-line: #dce2ec;
+  --color-line-soft: #c5cedc;
 
-  /* ── The night sub-palette ────────────────────────────────────────────────
-     The deepest grounds: the footer (#131925) and the banner wells; the
-     newsletter strip sits on the panel slate, as in the mockup. */
-  --color-night: #131925;
-  --color-night-band: #232c3d;
-  --color-night-ink: #c3c9d6;
-  --color-night-muted: #8e97aa;
-  --color-night-faint: #8e97aa;
-  --color-night-line: #2a3142;
+  /* The navy ramp — scoreboard panels, the bonus-type band, the footer. */
+  --color-navy: #1b2230;
+  --color-navy-2: #252e40;
+  --color-night: #1b2230;
+  --color-night-band: #252e40;
+  --color-night-ink: #b8c1d3;
+  --color-night-muted: #8c96ab;
+  --color-night-faint: #8c96ab;
+  --color-night-line: #38435a;
   --color-night-accent: #ff8a94;
 
-  /* Stars are gold in the mockup. */
-  --color-gold: #f5c451;
-  /* The UNFILLED star: clears 3:1 against both the page and the panels. */
-  --color-star-empty: #66718a;
-  /* The factual chips (accepted regions, bonus terms): the mockup's mint. */
-  --color-win: #8fd9b6;
-  --color-win-bg: #30414b;
+  /* Stars, and the gold figures on the navy score plates. */
+  --color-gold: #e8a317;
+  --color-score: #ffd66b;
+  /* The dark plate the score figures sit on. */
+  --color-plate: #0f141e;
+  --color-star-empty: #c5cedc;
+  /* The factual region chips, and the "checked" signal on the scoreboard. */
+  --color-win: #17784b;
+  --color-win-bg: #e3f5ec;
+  --color-signal: #7fe3b0;
 
   --font-sans: var(--font-public-sans);
   --font-display: var(--font-archivo);
-  /* No monospace face in this design: the eyebrows are the body face, set in
-     spaced capitals. Mapped rather than removed so shared markup that asks
-     for `font-mono` keeps working. */
+  /* No monospace face in this design: mapped rather than removed so shared
+     markup that asks for `font-mono` keeps working. */
   --font-mono: var(--font-public-sans);
-
-  /* 12px cards and controls — the mockup's geometry. */
-  --radius-bp: 12px;
 }
 
 body {
@@ -88,58 +83,273 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+:focus-visible {
+  outline-color: var(--color-brand);
 }
 
-/* ── The eyebrow dot ─────────────────────────────────────────────────────────
-   The red heartbeat in the hero eyebrow: a ring that expands and fades, as in
-   the mockup. `prefers-reduced-motion` keeps the dot and drops the motion. */
-@keyframes nb-beat {
-  0% {
-    box-shadow: 0 0 0 0 rgba(226, 59, 74, 0.55);
+/* Components in their own layer so a utility on the element (tracking-*,
+   rounded-*, px-*) still wins over them. */
+@layer components {
+  .font-display {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    letter-spacing: -0.01em;
   }
-  70% {
-    box-shadow: 0 0 0 10px rgba(226, 59, 74, 0);
+
+  /* The scoreboard face: Archivo pulled narrow on its width axis and set in
+     capitals. `cond-80` is the label width (eyebrows, small bars), `cond` the
+     headline width. Needs the variable Archivo loaded with its `wdth` axis
+     (layout.tsx); without it the text stays upright, just wider. */
+  .cond,
+  .cond-80 {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0;
   }
-  100% {
-    box-shadow: 0 0 0 0 rgba(226, 59, 74, 0);
+  .cond {
+    font-stretch: 72%;
   }
-}
-.pulse-dot {
-  animation: nb-beat 1.6s infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pulse-dot {
-    animation: none;
+  .cond-75 {
+    font-stretch: 75%;
   }
+  .cond-80 {
+    font-stretch: 80%;
+  }
+
+  /* The eyebrow — red, narrow capitals, spaced. */
+  .lab {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-stretch: 80%;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-brand-dark);
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────────── */
+  .btn-r,
+  .btn-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .btn-r {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  .btn-r:hover {
+    background: var(--color-brand-dark);
+    color: #fff;
+  }
+  .btn-n {
+    border-color: var(--color-line-soft);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn-n:hover {
+    border-color: var(--color-navy);
+    color: var(--color-ink);
+  }
+  /* On a navy panel the outline button goes transparent with a navy rule. */
+  .on-navy .btn-n {
+    background: transparent;
+    border-color: var(--color-night-line);
+    color: #fff;
+  }
+  .on-navy .btn-n:hover {
+    border-color: #fff;
+  }
+
+  /* The tricolour rule under the header and over the footer: red, white, navy. */
+  .stripe {
+    height: 6px;
+    background: linear-gradient(var(--color-brand) 0 2px, #fff 2px 4px, var(--color-navy) 4px 6px);
+  }
+
+  /* The red dot before the hero chip. */
+  .chip-dot::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-brand);
+  }
+
+  /* The "Checked" signal on the scoreboard: a glowing mint dot. */
+  .checked::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-signal);
+    box-shadow: 0 0 10px var(--color-signal);
+  }
+
 }
 
-/* The hero ground: a faint red glow from above the headline. A gradient, not
-   an image — no request. */
-.hero-wash {
-  background:
-    radial-gradient(450px 260px at 50% -40px, rgba(226, 59, 74, 0.12), transparent),
-    var(--color-cream);
+/* Interaction states — UNLAYERED on purpose, so a hover or open state beats
+   the resting utilities on the element (`bg-navy-2`, `border-line`,
+   `text-navy`); inside the components layer they would lose to them. */
+/* ── Scorecards: lift, and the red rule draws across the score bar ──────── */
+.sc {
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
-
-/* The underline swash under the hero's red words: the mockup's soft red bar
-   behind the lower part of the text. */
-.hero-mark {
-  position: relative;
-  z-index: 0;
-}
-.hero-mark::after {
+.sc .sbar::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0.04em;
-  height: 0.12em;
-  border-radius: 4px;
-  background: rgba(226, 59, 74, 0.16);
-  z-index: -1;
+  bottom: 0;
+  height: 3px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.sc:hover,
+.sc:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--color-line-soft);
+  box-shadow: 0 20px 40px -24px rgba(27, 34, 48, 0.45);
+}
+.sc:hover .sbar::after,
+.sc:focus-within .sbar::after {
+  transform: scaleX(1);
+}
+
+/* ── Bonus-type tiles on the navy band ─────────────────────────────────── */
+.tile {
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.tile:hover,
+.tile:focus-visible {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  transform: translateY(-3px);
+}
+.tile:hover .tile-n,
+.tile:focus-visible .tile-n {
+  color: #fff;
+}
+
+/* ── Method steps: the red chevron between them (→ wide, ↓ stacked) ────── */
+.fs:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 32px;
+  bottom: -14px;
+  width: 10px;
+  height: 10px;
+  border-top: 2.5px solid var(--color-brand);
+  border-right: 2.5px solid var(--color-brand);
+  transform: rotate(135deg);
+}
+/* md — the steps go three across there (page.tsx). */
+@media (min-width: 48rem) {
+  .fs:not(:last-child)::after {
+    left: auto;
+    right: -14px;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+/* ── Offer rows inside a box score ─────────────────────────────────────── */
+.of,
+.of-card {
+  transition: background-color 0.2s;
+}
+.of + .of {
+  border-top: 1px dashed var(--color-line);
+}
+.of-lg,
+.of-go {
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.of:hover,
+.of:focus-within,
+.of-card:hover,
+.of-card:focus-within {
+  background-color: var(--color-cream);
+}
+.of:hover .of-lg,
+.of:focus-within .of-lg,
+.of-card:hover .of-lg,
+.of-card:focus-within .of-lg {
+  border-color: var(--color-navy);
+}
+.of:hover .of-go,
+.of:focus-within .of-go {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* ── FAQ: a plus on a grey tile that turns into a minus on red ──────────── */
+.faq summary {
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq-pm::before,
+.faq-pm::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  background: var(--color-navy);
+  transform: translate(-50%, -50%);
+}
+.faq-pm::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.faq-pm {
+  background: var(--color-surface);
+}
+.faq details[open] .faq-pm {
+  background: var(--color-brand);
+}
+.faq details[open] .faq-pm::before {
+  background: #fff;
+}
+.faq details[open] .faq-pm::after {
+  display: none;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .sc,
+  .sc .sbar::after,
+  .tile,
+  .of,
+  .of-card,
+  .of-lg,
+  .of-go,
+  .btn-r,
+  .btn-n {
+    transition: none;
+  }
+  .sc:hover,
+  .sc:focus-within,
+  .tile:hover,
+  .tile:focus-visible,
+  .of:hover .of-go,
+  .of:focus-within .of-go {
+    transform: none;
+  }
 }
 
 /* ── Responsive safety net (all phones / tablets / laptops / large screens) ── */
@@ -167,12 +377,13 @@ body {
 /* ── Prose colours ──────────────────────────────────────────────────────────
    Pinned to this site's own tokens rather than left to the typography plugin's
    defaults. The plugin's light palette is close enough to look fine at a
-   glance, which is the trap: its greys are tuned for white, and its link
-   blue belongs to no part of this palette. One place, and it cannot
+   glance, which is the trap: its greys are neutral, this ground is cool, and
+   its link blue belongs to no part of this palette. One place, and it cannot
    drift from the tokens above.
 
-   The invert variables are given the same values, so `prose-invert` and the
-   plain class render identically on this dark ground. */
+   `prose-invert` must NOT be used on this site — it would swap in a dark
+   palette. The invert variables are given the same values anyway, so a stray
+   class degrades to "correct" instead of to unreadable. */
 .prose {
   --tw-prose-body: var(--color-ink-soft);
   --tw-prose-headings: var(--color-ink);

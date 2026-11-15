@@ -14,7 +14,7 @@
  *
  * NetBetUS's angle: real-money casinos for US players, rated straight — on
  * payouts, bonus terms, licensing and support. Taken from the brief in
- * sites/netbetus.html.
+ * sites/netbetus-redesign.html.
  *
  * ── One line this file does not cross ───────────────────────────────────────
  * The mockup shows an "Avg. payout time" per casino and says withdrawals are
@@ -86,6 +86,32 @@ export const COPY = {
     faqTitle: 'Questions US Players Ask',
     metaDescription:
       'NetBetUS reviews US-facing online casinos for payout reliability, fair bonuses and licensing — rankings you can check against the terms.',
+    // ── Eyebrows over the home sections (sites/netbetus-redesign.html `.lab`)
+    rankingLabel: 'The rankings',
+    bonusLabel: 'Offers',
+    methodLabel: 'Method',
+    faqLabel: 'FAQ',
+    seeMoreCasinos: 'See more casinos',
+    // ── The scoreboard under the casino grid ───────────────────────────────
+    // What every review covers — the same four the FAQ's first answer names.
+    // "Checked" is a statement about the method, not a live status of any
+    // one casino, so the board never ties it to a name.
+    boardTitle: 'What every casino is checked on',
+    boardNote: 'Same four, every review',
+    boardStatus: 'Checked',
+    boardChecks: [
+      { key: 'payouts', title: 'Payouts', text: 'How reliably it pays out' },
+      { key: 'terms', title: 'Bonus terms', text: 'Whether the terms match the promos' },
+      { key: 'licence', title: 'Licensing', text: 'Who licenses it' },
+      { key: 'support', title: 'Support', text: 'How it handles problems' },
+    ],
+    boardFooter: 'Something gets worse, the casino drops in rank.',
+    // ── The notice beside the FAQ ───────────────────────────────────────────
+    // Says which law applies without naming any state as allowed: that
+    // changes by state and over time, and is the player's to check.
+    stateTitle: 'Check your state first',
+    stateBody:
+      'Online casino rules differ from state to state and change over time. Check your local law and the casino’s own terms before you sign up.',
     // ── The "How we review" band ─────────────────────────────────────────
     // Three steps, numbered, because they ARE a sequence: each one happens
     // after the one before it. Numbering a set that is not ordered is
@@ -94,19 +120,22 @@ export const COPY = {
     methodSubtitle: 'Every listed casino goes through the same three checks.',
     methodSteps: [
       {
-        kicker: '01 — Deposit',
+        no: '01',
+        verb: 'Deposit',
         title: 'Real money in',
         body:
           'An account opened the way a new player would open one, and the advertised bonus claimed exactly as the promo describes it.',
       },
       {
-        kicker: '02 — Play',
+        no: '02',
+        verb: 'Play',
         title: 'Terms under load',
         body:
           'Wagering, max-bet rules and game weighting checked against what the T&Cs actually say — not what the banner promises.',
       },
       {
-        kicker: '03 — Withdraw',
+        no: '03',
+        verb: 'Withdraw',
         title: 'Test the cash-out',
         body:
           'Verification, payout methods and limits checked on a real withdrawal request. A casino that makes leaving hard drops in rank.',

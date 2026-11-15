@@ -31,13 +31,13 @@ export default function NotFound() {
   return (
     <main className="px-4 py-24">
       <div className="mx-auto max-w-[680px] text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
+        <p className="lab">
           404
         </p>
-        <h1 className="font-display mt-4 text-3xl font-extrabold text-ink sm:text-4xl">
+        <h1 className="cond mt-3 font-display text-[44px] font-black leading-[0.92] text-ink sm:text-[64px]">
           We couldn&rsquo;t find that page
         </h1>
-        <p className="mt-2 max-w-[680px] text-[17px] text-ink-soft">
+        <p className="mx-auto mt-3 max-w-[680px] text-[17px] text-ink-soft">
           The page may have moved or no longer exists. Try one of these instead:
         </p>
         <nav aria-label="Helpful links" className="mt-8">
@@ -46,7 +46,7 @@ export default function NotFound() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line-soft px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                  className="btn-n min-h-11 px-5 text-sm"
                 >
                   {label}
                 </Link>

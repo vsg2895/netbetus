@@ -17,8 +17,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: `${SITE_NAME} — US online casinos, rated straight.`,
     start_url: '/',
     display: 'browser',
-    background_color: '#1B2230',
-    theme_color: '#1B2230',
+    background_color: '#F5F7FB',
+    theme_color: '#FFFFFF',
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
       { src: '/apple-icon', sizes: '180x180', type: 'image/png' },

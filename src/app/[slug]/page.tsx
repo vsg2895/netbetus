@@ -111,15 +111,15 @@ export default async function LegalPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(graph) }} />
 
-      <main className="px-5 pb-16 pt-10">
+      <main className="px-4 pb-16 pt-6 sm:pt-10">
         <div className="mx-auto max-w-[780px]">
           {/* Same last crumb as the BreadcrumbList above (`label`), so the
               visible trail and the markup do not name the page differently. */}
-          <nav className="mb-6 text-sm text-faint" aria-label="Breadcrumb">
+          <nav className="mb-6 flex flex-wrap gap-x-2 text-[13px] text-muted" aria-label="Breadcrumb">
             <Link href="/" className="inline-block -mx-1 px-1 py-3 -my-3 hover:text-brand">Home</Link> / <span className="text-ink-soft" aria-current="page">{label}</span>
           </nav>
 
-          <h1 className="font-display text-[34px] font-extrabold leading-[1.08] text-ink sm:text-[46px]">{page.title}</h1>
+          <h1 className="cond font-display text-[clamp(34px,11vw,44px)] font-black leading-[0.92] text-ink [overflow-wrap:break-word] sm:text-[56px]">{page.title}</h1>
           {/* The date a policy last changed is part of the policy: "review it
               periodically" means nothing without one. The same value is the
               WebPage's dateModified above, so the page and its markup agree. */}
