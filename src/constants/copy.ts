@@ -195,7 +195,7 @@ export const COPY = {
   newsletter: {
     title: 'The NetBetUS weekly brief.',
     subtitle: 'New casino reviews, the best bonuses we found, and ranking changes — one short email.',
-    placeholder: 'Email address',
+    placeholder: 'Email for new scorecards',
     button: 'Subscribe',
     // Shown while the address is being checked. The subscribe request waits on
     // a live address-validation call, so the button has to say so rather than
@@ -248,6 +248,9 @@ export const COPY = {
     ratingLabel: 'Rating',
     titleLabel: 'Headline (optional)',
     bodyLabel: 'Your review',
+    namePlaceholder: 'First name or nickname',
+    emailPlaceholder: 'you@example.com',
+    titlePlaceholder: 'One line on how it scored for you',
     bodyPlaceholder: 'How did it go — the bonus, the games, getting paid?',
     submit: 'Post Review',
     // Two outcomes, because the site can run pre- or post-moderation
