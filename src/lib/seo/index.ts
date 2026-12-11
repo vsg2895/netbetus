@@ -290,5 +290,5 @@ export function buildFaqSchema(
  * The alt lives here, not in opengraph-image.tsx, which imports it: importing
  * that file instead would pull next/og into every page's metadata.
  */
-export const SHARE_IMAGE_ALT = 'NetBetUS — US Online Casinos, Rated Straight'
+export const SHARE_IMAGE_ALT = 'Netbetus — US Online Casinos, Rated Straight'
 export const SHARE_IMAGES = [{ url: '/opengraph-image', width: 1200, height: 630, alt: SHARE_IMAGE_ALT }]

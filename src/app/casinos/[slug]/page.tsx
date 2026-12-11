@@ -214,7 +214,7 @@ export default async function CasinoDetailPage({ params }: Props) {
             </div>
           )}
 
-          {/* The score panel — the mockup's `.side`: the NetBet Score on a navy
+          {/* The score panel — the mockup's `.side`: the score on a navy
               bar, then who this is and its stars on the left, the bonus and
               the way in on the right. */}
           <header className="mt-5 overflow-hidden rounded-2xl border-[1.5px] border-line bg-paper">

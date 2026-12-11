@@ -12,7 +12,7 @@
  * <title>, a meta description, an <h1>/<h2> or a JSON-LD field must therefore
  * read differently here than on the sibling sites.
  *
- * NetBetUS's angle: real-money casinos for US players, rated straight — on
+ * Netbetus's angle: real-money casinos for US players, rated straight — on
  * payouts, bonus terms, licensing and support. Taken from the brief in
  * sites/netbetus-redesign.html.
  *
@@ -85,7 +85,7 @@ export const COPY = {
     homeTitle: 'Best US Online Casinos, Reviewed',
     faqTitle: 'Questions US Players Ask',
     metaDescription:
-      'NetBetUS reviews US-facing online casinos for payout reliability, fair bonuses and licensing — rankings you can check against the terms.',
+      'Netbetus reviews US-facing online casinos for payout reliability, fair bonuses and licensing — rankings you can check against the terms.',
     // ── Eyebrows over the home sections (sites/netbetus-redesign.html `.lab`)
     rankingLabel: 'The rankings',
     bonusLabel: 'Offers',
@@ -145,7 +145,7 @@ export const COPY = {
   casinos: {
     pageTitle: 'Every Casino We Rank',
     pageDescription:
-      'The full NetBetUS ranking: every US-facing casino we review, its current bonus, and where it places in its category.',
+      'The full Netbetus ranking: every US-facing casino we review, its current bonus, and where it places in its category.',
     // H2 over the offers block on a casino page. The literal 'Special Offers'
     // was hardcoded in the component on all six sites — an identical H2 on
     // every review page in the network.
@@ -157,7 +157,10 @@ export const COPY = {
     reviewSummary: 'reviewed on payouts, bonus fairness, licensing and support.',
     visitCasino: 'Play Now',
     readReview: 'Read Review',
-    rating: 'NetBet Score',
+    // "Our Score", never a brand name. The label used to carry the first
+    // six letters of this site's own name as a word of its own, which read
+    // as a third party's brand on this site's rating. The CSS uppercases it.
+    rating: 'Our Score',
     noResults: 'No casinos match this filter yet. Try another category.',
   },
   /**
@@ -179,7 +182,7 @@ export const COPY = {
       'Every live bonus at the casinos we rank, with the wagering and minimum deposit stated wherever the operator states them.',
     // Appended to an offer's (shared) bonus text so the nine sites do not ship
     // an identical meta description for the same offer.
-    offerMetaSuffix: 'Terms checked against the operator’s own T&Cs by NetBetUS.',
+    offerMetaSuffix: 'Terms checked against the operator’s own T&Cs by Netbetus.',
     claim: 'Claim Bonus',
     noResults: 'No bonus offers are live right now.',
   },
@@ -189,11 +192,11 @@ export const COPY = {
       'One review standard behind every list — pick the kind of casino you came for.',
     // Meta-description tail for a single category page. Category records are
     // shared master data, so this is what keeps the nine sites distinct there.
-    categoryMetaSuffix: 'ranked by NetBetUS on payouts, bonus fairness and licensing.',
+    categoryMetaSuffix: 'ranked by Netbetus on payouts, bonus fairness and licensing.',
     noResults: 'No casinos in this category yet.',
   },
   newsletter: {
-    title: 'The NetBetUS weekly brief.',
+    title: 'The Netbetus weekly brief.',
     subtitle: 'New casino reviews, the best bonuses we found, and ranking changes — one short email.',
     placeholder: 'Email for new scorecards',
     // The field's ACCESSIBLE NAME, separate from the placeholder above. A

@@ -38,7 +38,7 @@ const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], axes: 
  */
 const SUBSCRIBE_ENABLED = true
 
-const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? 'NetBetUS'
+const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? 'Netbetus'
 
 // Both strings live in COPY so this site's wording is defined in exactly one
 // place — the same place the page-level titles and descriptions come from.

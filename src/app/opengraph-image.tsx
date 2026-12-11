@@ -39,24 +39,10 @@ export default function OpenGraphImage() {
           fontFamily: 'sans-serif',
         }}
       >
-        <div style={{ fontSize: 34, letterSpacing: 10, color: '#97A1B5', textTransform: 'uppercase' }}>
-          America&apos;s Casino Guide
-        </div>
-        {/* Satori needs an EXPLICIT display on any element with more than one
-            child — the wordmark is two coloured spans, so this one says flex
-            rather than relying on the browser default it never sees. */}
-        <div
-          style={{
-            display: 'flex',
-            fontSize: 104,
-            fontWeight: 700,
-            marginTop: 24,
-            padding: '0 60px',
-          }}
-        >
-          <span>NetBet</span>
-          <span style={{ color: '#E23B4A' }}>US</span>
-        </div>
+        {/* The wordmark, in ONE colour and with no tagline over it — the
+            same mark the header carries, so a shared link and the page it
+            leads to show the same name. */}
+        <div style={{ fontSize: 104, fontWeight: 700, padding: '0 60px' }}>Netbetus</div>
         <div style={{ fontSize: 32, marginTop: 32, opacity: 0.7 }}>
           18+ · Gamble responsibly
         </div>

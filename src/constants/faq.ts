@@ -8,7 +8,7 @@
  *
  * The wording is unique to this site: these answers are indexable page content,
  * and they are exactly the kind of text an answer engine quotes. Here they
- * explain how a NetBetUS ranking is made, because that is what this brand is —
+ * explain how a Netbetus ranking is made, because that is what this brand is —
  * real-money casinos rated straight, on payouts, terms and licensing.
  *
  * Nothing below claims a figure this site cannot show. A statement about method
@@ -19,7 +19,7 @@
  */
 export const FAQ_ITEMS = [
   {
-    question: 'How does NetBetUS rank casinos?',
+    question: 'How does Netbetus rank casinos?',
     answer:
       'On the same checks for every casino: how reliably it pays out, whether its bonus terms match its promos, who licenses it, and how its support handles problems.',
   },

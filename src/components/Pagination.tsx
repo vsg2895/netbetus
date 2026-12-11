@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { pageHref } from '@/lib/seo/canonical'
 
-// NetBetUS design (fsozbet / BetPulseHQ structure): bordered pills on the navy ground, the current page
+// Netbetus design (fsozbet / BetPulseHQ structure): bordered pills on the navy ground, the current page
 // inverted to the ink fill — the same treatment as the category tabs, because
 // they answer the same question ("which one am I looking at").
 export default function Pagination({ basePath, current, last }: { basePath: string; current: number; last: number }) {

@@ -3,7 +3,7 @@ import { resolveImageUrl } from '@/lib/images'
 import type { Category } from '@shared/types/category'
 
 /**
- * NetBetUS category filters, from sites/netbetus-redesign.html (`.fb`): white
+ * Netbetus category filters, from sites/netbetus-redesign.html (`.fb`): white
  * buttons with the casino count beside the label, the current category
  * inverted to navy with its count in light red.
  *
