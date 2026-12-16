@@ -231,9 +231,58 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
             </div>
           )}
 
+          {/* CLAIM FIRST, straight under the artwork and ABOVE the card
+              (2026-12-16). Inside the card the navy rating bar is the first
+              thing a reader meets, which put 185px between the image and the
+              button on a phone; the owner asked for the button immediately
+              under the image. The card keeps the rating bar, the type, the
+              title and the amount, in that order. */}
+          {(offer.terms?.expired || (claimable && offer.affiliate_url) || offer.casino) && (
+            <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+              {/* An EXPIRED offer keeps its page — the URL stays valid and the
+                  terms stay readable — but it must never be presented as
+                  claimable. The CTA is replaced with a plain statement rather
+                  than removed silently, so a visitor who followed an old link
+                  understands why there is nothing to press. */}
+              {offer.terms?.expired ? (
+                <p className="rounded-xl border border-line bg-surface px-4 py-3.5 text-sm font-semibold text-ink-soft">
+                  This offer ended
+                  {offer.terms.expires_at ? (
+                    <> on <time dateTime={offer.terms.expires_at}>{offer.terms.expires_at}</time></>
+                  ) : null}
+                  . It is no longer available to claim.{' '}
+                  <Link href="/special-offers" className="underline underline-offset-2 hover:text-brand-dark">
+                    See current offers
+                  </Link>
+                </p>
+              ) : (
+                // Claim shows whenever the offer HAS a link, whatever bonus type it is filed
+                // under. It used to be the Special Offers type alone, which meant a Free
+                // Spins or Cashback bonus with a perfectly good link rendered no way to
+                // take it.
+                claimable && offer.affiliate_url && (
+                  <a
+                    href={offer.affiliate_url}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    className="btn-r min-h-12 px-[22px] text-[15px]"
+                  >
+                    {COPY.specialOffers.claim}
+                  </a>
+                )
+              )}
+
+              {offer.casino && (
+                <Link href={`/casinos/${offer.casino.slug}`} className="btn-n min-h-12 px-[22px] text-[15px]">
+                  Read the full review<span className="sr-only"> of {offer.casino.name}</span> <span aria-hidden>→</span>
+                </Link>
+              )}
+            </div>
+          )}
+
           {/* The offer panel — the mockup's `.side`: the offer rating on a navy
-              bar, then Claim, the type and casino, the title, the stars, who
-              offers it and the amount, in one column. */}
+              bar, then the type and casino, the title, the stars, who offers
+              it and the amount, in one column. */}
           <header className="mt-5 overflow-hidden rounded-2xl border-[1.5px] border-line bg-paper">
             <div className="flex items-center justify-between gap-3 bg-navy px-5 py-3.5 text-white">
               <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-night-ink">Offer rating</span>
@@ -241,62 +290,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                 {offer.rating.toFixed(1)}
               </span>
             </div>
-            {/* CLAIM FIRST, straight under the artwork, then the title, the rating
-                and the amount — the same order on a phone and on a desktop
-                (reordered 2026-12-16). This card used to split into text | CTA from
-                lg, which left the button three or four blocks below the artwork on a
-                phone. One column now at every width; the buttons stretch below sm and
-                take their own width above it, so a full-measure card never grows a
-                full-measure button. */}
             <div className="flex flex-col gap-5 p-5">
-              <div className="flex flex-col items-stretch gap-3 sm:items-start">
-                {offer.bonuses && (
-                  <p className="font-display text-[21px] font-bold leading-[1.25] text-brand-dark [overflow-wrap:anywhere]">{offer.bonuses}</p>
-                )}
-
-                {/* An EXPIRED offer keeps its page — the URL stays valid and the
-                    terms stay readable — but it must never be presented as
-                    claimable. The CTA is replaced with a plain statement rather
-                    than removed silently, so a visitor who followed an old link
-                    understands why there is nothing to press. */}
-                {offer.terms?.expired ? (
-                  <p className="rounded-xl border border-line bg-surface px-4 py-3.5 text-sm font-semibold text-ink-soft">
-                    This offer ended
-                    {offer.terms.expires_at ? (
-                      <> on <time dateTime={offer.terms.expires_at}>{offer.terms.expires_at}</time></>
-                    ) : null}
-                    . It is no longer available to claim.{' '}
-                    <Link href="/special-offers" className="underline underline-offset-2 hover:text-brand-dark">
-                      See current offers
-                    </Link>
-                  </p>
-                ) : (
-                  // Claim shows whenever the offer HAS a link, whatever bonus type it is filed
-                  // under. It used to be the Special Offers type alone, which meant a Free
-                  // Spins or Cashback bonus with a perfectly good link rendered no way to
-                  // take it.
-                  claimable && offer.affiliate_url && (
-                    <a
-                      href={offer.affiliate_url}
-                      target="_blank"
-                      rel="nofollow sponsored noopener"
-                      className="btn-r min-h-12 px-[22px] text-[15px]"
-                    >
-                      {COPY.specialOffers.claim}
-                    </a>
-                  )
-                )}
-
-                {offer.casino && (
-                  <Link href={`/casinos/${offer.casino.slug}`} className="btn-n min-h-12 px-[22px] text-[15px]">
-                    Read the full review<span className="sr-only"> of {offer.casino.name}</span> <span aria-hidden>→</span>
-                  </Link>
-                )}
-
-                {/* Compliance under the CTA: read beside the button it
-                    qualifies. */}
-              </div>
-
               <div className="flex min-w-0 flex-col gap-3">
                 {kicker && <p className="lab [overflow-wrap:anywhere]">{kicker}</p>}
                 <h1 className="font-display text-[clamp(26px,8vw,28px)] font-black leading-[1.05] text-ink [font-stretch:85%] [overflow-wrap:anywhere] sm:text-[clamp(28px,3.2vw,40px)]">
@@ -322,6 +316,10 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                   )}
                 </div>
               </div>
+
+              {offer.bonuses && (
+                <p className="font-display text-[21px] font-bold leading-[1.25] text-brand-dark [overflow-wrap:anywhere]">{offer.bonuses}</p>
+              )}
             </div>
           </header>
 
