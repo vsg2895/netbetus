@@ -215,10 +215,25 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
             <span className="font-semibold text-ink [overflow-wrap:anywhere]">{offer.title}</span>
           </nav>
 
+          {/* The banner as on winpalack: the artwork whole in a 16:6 frame,
+              straight under the breadcrumb. Nothing at all without artwork. */}
+          {banner && (
+            <div className="relative mt-5 aspect-[16/6] overflow-hidden rounded-2xl">
+              <Image
+                src={banner}
+                alt={offer.title}
+                fill
+                sizes="(max-width: 1232px) 100vw, 1200px"
+                preload
+                fetchPriority="high"
+                className="object-contain object-center"
+              />
+            </div>
+          )}
+
           {/* The offer panel — the mockup's `.side`: the offer rating on a navy
-              bar, then the type and casino, the title, the stars and who
-              offers it on the left; the amount, Claim (or the expired notice)
-              and the way to the casino's review on the right. */}
+              bar, then Claim, the type and casino, the title, the stars, who
+              offers it and the amount, in one column. */}
           <header className="mt-5 overflow-hidden rounded-2xl border-[1.5px] border-line bg-paper">
             <div className="flex items-center justify-between gap-3 bg-navy px-5 py-3.5 text-white">
               <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-night-ink">Offer rating</span>
@@ -226,34 +241,15 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                 {offer.rating.toFixed(1)}
               </span>
             </div>
-            <div className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-center lg:gap-10">
-              <div className="flex min-w-0 flex-col gap-3">
-                {kicker && <p className="lab [overflow-wrap:anywhere]">{kicker}</p>}
-                <h1 className="font-display text-[clamp(26px,8vw,28px)] font-black leading-[1.05] text-ink [font-stretch:85%] [overflow-wrap:anywhere] sm:text-[clamp(28px,3.2vw,40px)]">
-                  {offer.title}
-                </h1>
-                <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-soft">
-                  <span className="text-[15px] leading-none tracking-[1px] text-gold" role="img" aria-label={`${offer.rating} out of 5`}>
-                    {'★'.repeat(offer.rating)}
-                    <span className="text-star-empty" aria-hidden>
-                      {'★'.repeat(5 - offer.rating)}
-                    </span>
-                  </span>
-                  {offer.casino && (
-                    <span>
-                      Offer by{' '}
-                      <Link
-                        href={`/casinos/${offer.casino.slug}`}
-                        className="-my-3 inline-block py-3 font-bold text-brand-dark underline underline-offset-2 hover:text-ink"
-                      >
-                        {offer.casino.name}
-                      </Link>
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-3">
+            {/* CLAIM FIRST, straight under the artwork, then the title, the rating
+                and the amount — the same order on a phone and on a desktop
+                (reordered 2026-12-16). This card used to split into text | CTA from
+                lg, which left the button three or four blocks below the artwork on a
+                phone. One column now at every width; the buttons stretch below sm and
+                take their own width above it, so a full-measure card never grows a
+                full-measure button. */}
+            <div className="flex flex-col gap-5 p-5">
+              <div className="flex flex-col items-stretch gap-3 sm:items-start">
                 {offer.bonuses && (
                   <p className="font-display text-[21px] font-bold leading-[1.25] text-brand-dark [overflow-wrap:anywhere]">{offer.bonuses}</p>
                 )}
@@ -299,35 +295,35 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
 
                 {/* Compliance under the CTA: read beside the button it
                     qualifies. */}
-                <p className="text-xs text-muted">
-                  18+. T&amp;Cs apply — read the full conditions on the operator&apos;s own site before
-                  depositing.{' '}
-                  <Link href="/responsible-gambling" className="underline underline-offset-2 hover:text-brand-dark">
-                    Play responsibly
-                  </Link>
-                  .
-                </p>
+              </div>
+
+              <div className="flex min-w-0 flex-col gap-3">
+                {kicker && <p className="lab [overflow-wrap:anywhere]">{kicker}</p>}
+                <h1 className="font-display text-[clamp(26px,8vw,28px)] font-black leading-[1.05] text-ink [font-stretch:85%] [overflow-wrap:anywhere] sm:text-[clamp(28px,3.2vw,40px)]">
+                  {offer.title}
+                </h1>
+                <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-soft">
+                  <span className="text-[15px] leading-none tracking-[1px] text-gold" role="img" aria-label={`${offer.rating} out of 5`}>
+                    {'★'.repeat(offer.rating)}
+                    <span className="text-star-empty" aria-hidden>
+                      {'★'.repeat(5 - offer.rating)}
+                    </span>
+                  </span>
+                  {offer.casino && (
+                    <span>
+                      Offer by{' '}
+                      <Link
+                        href={`/casinos/${offer.casino.slug}`}
+                        className="-my-3 inline-block py-3 font-bold text-brand-dark underline underline-offset-2 hover:text-ink"
+                      >
+                        {offer.casino.name}
+                      </Link>
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           </header>
-
-          {/* The banner as on winpalack: the artwork whole in a 16:6 frame —
-              BELOW the offer card, not above it. The Claim button is what this
-              page exists for, and 16:6 of artwork ahead of it pushed the button
-              off a phone screen. Nothing at all without artwork. */}
-          {banner && (
-            <div className="relative mt-5 aspect-[16/6] overflow-hidden rounded-2xl">
-              <Image
-                src={banner}
-                alt={offer.title}
-                fill
-                sizes="(max-width: 1232px) 100vw, 1200px"
-                preload
-                fetchPriority="high"
-                className="object-contain object-center"
-              />
-            </div>
-          )}
 
           {/* The terms, straight under the panel, so the wagering requirement
               is read before the sales copy. */}
@@ -348,6 +344,19 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               />
             </section>
           )}
+
+          {/* The 18+ / T&Cs line CLOSES the page (moved here 2026-12-16).
+              It used to sit under the Claim button, inside the offer card; the
+              owner asked for it at the foot of the page. Same words, same link,
+              still in the indexed HTML — only the position moved. */}
+          <p className="mt-12 text-xs text-muted">
+            18+. T&amp;Cs apply — read the full conditions on the operator&apos;s own site before
+            depositing.{' '}
+            <Link href="/responsible-gambling" className="underline underline-offset-2 hover:text-brand-dark">
+              Play responsibly
+            </Link>
+            .
+          </p>
         </div>
       </main>
     </>
