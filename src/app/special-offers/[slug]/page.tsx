@@ -215,22 +215,6 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
             <span className="font-semibold text-ink [overflow-wrap:anywhere]">{offer.title}</span>
           </nav>
 
-          {/* The banner as on winpalack: the artwork whole in a 16:6 frame,
-              straight under the breadcrumb. Nothing at all without artwork. */}
-          {banner && (
-            <div className="relative mt-5 aspect-[16/6] overflow-hidden rounded-2xl">
-              <Image
-                src={banner}
-                alt={offer.title}
-                fill
-                sizes="(max-width: 1232px) 100vw, 1200px"
-                preload
-                fetchPriority="high"
-                className="object-contain object-center"
-              />
-            </div>
-          )}
-
           {/* The offer panel — the mockup's `.side`: the offer rating on a navy
               bar, then the type and casino, the title, the stars and who
               offers it on the left; the amount, Claim (or the expired notice)
@@ -326,6 +310,24 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               </div>
             </div>
           </header>
+
+          {/* The banner as on winpalack: the artwork whole in a 16:6 frame —
+              BELOW the offer card, not above it. The Claim button is what this
+              page exists for, and 16:6 of artwork ahead of it pushed the button
+              off a phone screen. Nothing at all without artwork. */}
+          {banner && (
+            <div className="relative mt-5 aspect-[16/6] overflow-hidden rounded-2xl">
+              <Image
+                src={banner}
+                alt={offer.title}
+                fill
+                sizes="(max-width: 1232px) 100vw, 1200px"
+                preload
+                fetchPriority="high"
+                className="object-contain object-center"
+              />
+            </div>
+          )}
 
           {/* The terms, straight under the panel, so the wagering requirement
               is read before the sales copy. */}
