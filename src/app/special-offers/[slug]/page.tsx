@@ -136,6 +136,9 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
   // the offer's own link when it has one, else the offer's page, where the
   // terms and the operator are.
   const claimable = true
+
+  /** Both CTAs render, so the pair can be sized as one. See the row below. */
+  const pairedCtas = !offer.terms?.expired && claimable && !!offer.affiliate_url && !!offer.casino
   // The eyebrow over the title: the bonus type and whose offer it is.
   const kicker = [offer.bonus_category_name, offer.casino?.name].filter(Boolean).join(' · ')
   const pageUrl = `${SITE_URL}/special-offers/${slug}`
@@ -237,8 +240,23 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               button on a phone; the owner asked for the button immediately
               under the image. The card keeps the rating bar, the type, the
               title and the amount, in that order. */}
+          {/* TWO BUTTONS, ONE WIDTH on a desktop (2026-12-18). They sat side
+              by side with `w-auto` each, so each was sized by its own label and
+              Claim rendered as a stub beside a much wider "Read the full
+              review" — what the owner reported.
+
+              A grid, not flex: flex has no way to say "equal main-axis sizes"
+              (`items-stretch` is the CROSS axis, and `flex-1` would blow the
+              pair out to the full card width). `auto-cols-fr` makes every
+              column the same and `sm:w-fit` stops the row spanning the card,
+              so together they resolve each column to the WIDEST button and no
+              further.
+
+              Only when both buttons actually render: an expired offer puts a
+              paragraph where Claim goes, and equal columns would stretch "Read
+              the full review" to the width of that sentence. */}
           {(offer.terms?.expired || (claimable && offer.affiliate_url) || offer.casino) && (
-            <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <div className={`mt-5 gap-3 ${pairedCtas ? 'grid sm:w-fit sm:grid-flow-col sm:auto-cols-fr sm:items-center' : 'flex flex-col items-stretch sm:flex-row sm:items-center'}`}>
               {/* An EXPIRED offer keeps its page — the URL stays valid and the
                   terms stay readable — but it must never be presented as
                   claimable. The CTA is replaced with a plain statement rather
