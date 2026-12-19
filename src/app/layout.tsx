@@ -287,7 +287,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {/* Footer — the mockup's `footer.ft`: a navy band opened by the
             stripe, then the brand and its line, Explore / Legal / Policies,
             the 18+ panel and the legal bar. */}
-        <footer className="mt-14 bg-navy text-night-ink">
+        <footer className="mt-10 bg-navy text-night-ink">
           <div aria-hidden className="stripe" />
           <div className="mx-auto max-w-[1200px] px-4 pb-6 pt-12">
             <div className="grid grid-cols-1 gap-8 min-[61.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] min-[61.25rem]:gap-12">
