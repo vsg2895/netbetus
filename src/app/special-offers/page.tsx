@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getSpecialOffers } from '@/lib/api'
+import { getOfferListingCopy, getSpecialOffers } from '@/lib/api'
 import {
   buildBreadcrumbSchema,
   buildItemListSchema,
@@ -24,7 +24,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SpecialOffersPage() {
-  const res = await getSpecialOffers()
+  /*
+   * The admin's wording for this page, or `{}` when nobody has changed
+   * anything — and `{}` is also what an unreachable copy endpoint returns, so
+   * every `??` below falls back to the heading this page already ships and the
+   * two cases need no telling apart.
+   *
+   * `generateMetadata` above is deliberately NOT wired to this. The <title>
+   * and meta description of a listing already have an owner — the per-site SEO
+   * patterns screen — and having two screens write the same tag is how they
+   * end up disagreeing.
+   */
+  const [res, copy] = await Promise.all([getSpecialOffers(), getOfferListingCopy()])
   const offers = res.data
 
   const pageUrl = `${SITE_URL}/special-offers`
@@ -34,9 +45,9 @@ export default async function SpecialOffersPage() {
   // see, which is the line between structured data and structured-data spam.
   const graph = [
     buildWebPageSchema({
-      name: COPY.specialOffers.pageTitle,
+      name: copy.listing_title ?? COPY.specialOffers.pageTitle,
       url: pageUrl,
-      description: COPY.specialOffers.pageDescription,
+      description: copy.listing_intro ?? COPY.specialOffers.pageDescription,
       breadcrumbId: breadcrumbIdFor(pageUrl),
     }),
     buildBreadcrumbSchema(
@@ -63,11 +74,11 @@ export default async function SpecialOffersPage() {
       <main className="pb-12 pt-6 sm:pb-16 sm:pt-10">
       <div className="mx-auto max-w-[1200px] px-4">
         <header className="mb-4 sm:mb-8">
-          <h1 className="cond font-display text-[clamp(34px,11vw,44px)] font-black leading-[0.92] text-ink [overflow-wrap:break-word] sm:text-[clamp(44px,6vw,76px)]">{COPY.specialOffers.pageTitle}</h1>
-          <p className="mt-1 max-w-[680px] text-[15px] text-ink-soft sm:mt-2 sm:text-[17px]">{COPY.specialOffers.pageDescription}</p>
+          <h1 className="cond font-display text-[clamp(34px,11vw,44px)] font-black leading-[0.92] text-ink [overflow-wrap:break-word] sm:text-[clamp(44px,6vw,76px)]">{copy.listing_title ?? COPY.specialOffers.pageTitle}</h1>
+          <p className="mt-1 max-w-[680px] text-[15px] text-ink-soft sm:mt-2 sm:text-[17px]">{copy.listing_intro ?? COPY.specialOffers.pageDescription}</p>
         </header>
         {offers.length === 0 ? (
-          <p className="rounded-[14px] border border-dashed border-line-soft bg-paper p-10 text-center text-muted">{COPY.specialOffers.noResults}</p>
+          <p className="rounded-[14px] border border-dashed border-line-soft bg-paper p-10 text-center text-muted">{copy.listing_empty ?? COPY.specialOffers.noResults}</p>
         ) : (
           <div className={OFFER_GRID}>
             {offers.map((offer) => <SpecialOfferCard key={offer.id} offer={offer} />)}
