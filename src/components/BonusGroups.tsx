@@ -16,12 +16,23 @@ import type { BonusSection } from '@/lib/api'
 export function BoxScore({
   title,
   count,
+  shown,
   link,
   id,
   children,
 }: {
   title: string
   count?: number
+  /*
+   * How many of `count` this box actually renders.
+   *
+   * The home page caps each bonus type at HOME_BONUSES_PER_CATEGORY, so the
+   * total beside the title was not the number of rows under it — "4 offers"
+   * over three. Passing it makes the pill say which it is; leaving it out
+   * keeps the old wording for a box that renders everything it counts, which
+   * is what CasinoSpecialOffers does.
+   */
+  shown?: number
   link?: { href: string; label: string; srLabel?: string }
   id?: string
   children: React.ReactNode
@@ -42,7 +53,9 @@ export function BoxScore({
           <span className="[overflow-wrap:anywhere]">{title}</span>
           {typeof count === 'number' && (
             <span className="rounded-full border border-night-line bg-navy-2 px-2.5 py-[3px] font-sans text-xs font-bold normal-case tracking-normal text-night-ink [font-stretch:100%]">
-              {count} {count === 1 ? 'offer' : 'offers'}
+              {typeof shown === 'number' && shown < count
+                ? `Showing ${shown} of ${count}`
+                : `${count} ${count === 1 ? 'offer' : 'offers'}`}
             </span>
           )}
         </h3>
@@ -85,6 +98,7 @@ export default function BonusGroups({ sections }: { sections: BonusSection[] }) 
           id={`bonus-${section.slug}`}
           title={section.name}
           count={section.offers_count}
+          shown={section.offers.length}
           link={{ href: `/bonuses/${section.slug}`, label: COPY.home.seeMore, srLabel: section.name }}
         >
           {section.description && <p className="border-b border-line px-4 py-3 text-sm text-ink-soft sm:px-[18px]">{section.description}</p>}

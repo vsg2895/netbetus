@@ -14,7 +14,7 @@ function Stars({ rating }: { rating: number }) {
   const filled = Math.round(rating)
 
   return (
-    <span className="inline-flex items-center text-[15px] leading-none tracking-[1px]" role="img" aria-label={`${rating} out of 5`}>
+    <span className="inline-flex items-center text-[15px] leading-none tracking-[1px]" role="img" aria-label={`Rated ${rating} out of 5`}>
       {Array.from({ length: 5 }, (_, i) => (
         <span key={i} className={i < filled ? 'text-gold' : 'text-star-empty'} aria-hidden>
           ★
@@ -82,7 +82,7 @@ export default function CasinoCard({
             <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] font-semibold text-ink-soft">
               <Stars rating={casino.rating} />
               {shownRegions.length > 0 && (
-                <ul className="flex flex-wrap gap-1.5" aria-label="Accepts players from">
+                <ul role="list" className="flex flex-wrap gap-1.5" aria-label="Accepts players from">
                   {shownRegions.map((country) => (
                     <li key={country.id} className="rounded-full bg-win-bg px-2 py-[3px] text-[11px] font-bold tracking-[0.04em] text-win">
                       {country.name}

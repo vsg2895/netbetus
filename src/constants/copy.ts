@@ -105,7 +105,7 @@ export const COPY = {
       { key: 'licence', title: 'Licensing', text: 'Who licenses it' },
       { key: 'support', title: 'Support', text: 'How it handles problems' },
     ],
-    boardFooter: 'Something gets worse, the casino drops in rank.',
+    boardFooter: 'If something gets worse, the casino drops in rank.',
     // ── The notice beside the FAQ ───────────────────────────────────────────
     // Says which law applies without naming any state as allowed: that
     // changes by state and over time, and is the player's to check.
